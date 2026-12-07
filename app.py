@@ -61,7 +61,7 @@ async def home():
 
 @app.post("/api/generate")
 async def generate(images: list[UploadFile] = File(...)):
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY").strip()
     if not api_key:
         raise HTTPException(503, "Brak klucza API OpenAI.")
 
